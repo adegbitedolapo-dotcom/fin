@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adijat A. Lateef, PMP — Project Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0D1B3E;
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --cream: #F7F4EE;
+    --white: #FFFFFF;
+    --gray-100: #F0EDE7;
+    --gray-300: #C5BFB3;
+    --gray-500: #8C8680;
+    --gray-700: #4A4640;
+    --accent: #1A3A6B;
+    --success: #2D6A4F;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy);
+    color: var(--cream);
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--navy);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(201,168,76,0.12) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: pulse 6s ease-in-out infinite;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; left: -100px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(26,58,107,0.4) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 0.8; }
+    50% { transform: scale(1.1); opacity: 1; }
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 60px 80px 80px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.2s;
+  }
+
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(48px, 5vw, 72px);
+    font-weight: 900;
+    line-height: 1.05;
+    color: var(--white);
+    margin-bottom: 8px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.4s;
+  }
+
+  .hero-name span { color: var(--gold); }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(18px, 2vw, 24px);
+    font-weight: 400;
+    color: var(--gray-300);
+    margin-bottom: 40px;
+    font-style: italic;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.6s;
+  }
+
+  .hero-divider {
+    width: 60px;
+    height: 2px;
+    background: var(--gold);
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.7s;
+  }
+
+  .hero-desc {
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--gray-300);
+    max-width: 480px;
+    margin-bottom: 48px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.8s;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 1s;
+  }
+
+  .stat-item { text-align: left; }
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gray-500);
+    margin-top: 4px;
+  }
+
+  .hero-right {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 60px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .project-card-hero {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 20px;
+    padding: 48px 40px;
+    max-width: 420px;
+    width: 100%;
+    backdrop-filter: blur(10px);
+    opacity: 0;
+    animation: fadeLeft 0.8s ease forwards 0.6s;
+  }
+
+  .card-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 16px;
+    line-height: 1.3;
+  }
+
+  .card-meta {
+    font-size: 13px;
+    color: var(--gray-500);
+    margin-bottom: 28px;
+    line-height: 1.6;
+  }
+
+  .metric-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 24px;
+  }
+
+  .metric-box {
+    background: rgba(201,168,76,0.08);
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+  }
+
+  .metric-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--gold);
+  }
+
+  .metric-label {
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: var(--gray-500);
+    margin-top: 4px;
+    text-transform: uppercase;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeLeft {
+    from { opacity: 0; transform: translateX(30px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 20px 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(13,27,62,0.9);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+  }
+
+  .nav-logo {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: var(--gray-300);
+    text-decoration: none;
+    transition: color 0.3s;
+    text-transform: uppercase;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ── SECTIONS ── */
+  section {
+    padding: 100px 80px;
+  }
+
+  .section-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 4vw, 52px);
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 16px;
+    line-height: 1.1;
+  }
+
+  .section-sub {
+    font-size: 16px;
+    color: var(--gray-500);
+    max-width: 600px;
+    line-height: 1.7;
+    margin-bottom: 64px;
+  }
+
+  /* ── PMBOK PHASES ── */
+  .phases-section { background: var(--navy); }
+
+  .phases-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0;
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 20px;
+    overflow: hidden;
+  }
+
+  .phase-card {
+    padding: 40px 28px;
+    border-right: 1px solid rgba(201,168,76,0.1);
+    position: relative;
+    transition: background 0.4s;
+    cursor: default;
+  }
+
+  .phase-card:last-child { border-right: none; }
+
+  .phase-card:hover { background: rgba(201,168,76,0.05); }
+
+  .phase-number {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    margin-bottom: 16px;
+    text-transform: uppercase;
+  }
+
+  .phase-icon {
+    font-size: 28px;
+    margin-bottom: 16px;
+  }
+
+  .phase-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 16px;
+  }
+
+  .phase-points {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .phase-points li {
+    font-size: 12.5px;
+    color: var(--gray-300);
+    line-height: 1.5;
+    padding-left: 14px;
+    position: relative;
+  }
+
+  .phase-points li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: 10px;
+  }
+
+  /* ── OUTCOMES ── */
+  .outcomes-section {
+    background: #0A1530;
+  }
+
+  .outcomes-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-bottom: 64px;
+  }
+
+  .outcome-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 16px;
+    padding: 36px 32px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s;
+  }
+
+  .outcome-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+  }
+
+  .outcome-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(201,168,76,0.35);
+  }
+
+  .outcome-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .outcome-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 10px;
+  }
+
+  .outcome-desc {
+    font-size: 13px;
+    color: var(--gray-500);
+    line-height: 1.6;
+  }
+
+  /* ── SKILLS SECTION ── */
+  .skills-section { background: var(--navy); }
+
+  .skills-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: start;
+  }
+
+  .skills-left h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: var(--white);
+    margin-bottom: 32px;
+  }
+
+  .skill-bar-item {
+    margin-bottom: 24px;
+  }
+
+  .skill-bar-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+
+  .skill-name {
+    font-size: 13px;
+    color: var(--gray-300);
+    letter-spacing: 0.5px;
+  }
+
+  .skill-pct {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--gold);
+  }
+
+  .skill-bar-bg {
+    height: 3px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .skill-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    border-radius: 2px;
+    transform-origin: left;
+    animation: barGrow 1.2s ease forwards;
+  }
+
+  @keyframes barGrow {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+
+  .tools-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 32px;
+  }
+
+  .tool-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    padding: 8px 16px;
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 100px;
+    color: var(--gray-300);
+    text-transform: uppercase;
+    transition: all 0.3s;
+  }
+
+  .tool-tag:hover {
+    background: rgba(201,168,76,0.1);
+    color: var(--gold);
+    border-color: var(--gold);
+  }
+
+  /* ── LESSONS LEARNED ── */
+  .lessons-section { background: #0A1530; }
+
+  .lessons-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+
+  .lesson-card {
+    display: flex;
+    gap: 24px;
+    padding: 32px;
+    background: rgba(255,255,255,0.03);
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,0.06);
+    transition: border-color 0.3s;
+  }
+
+  .lesson-card:hover { border-color: rgba(201,168,76,0.2); }
+
+  .lesson-icon {
+    font-size: 32px;
+    flex-shrink: 0;
+  }
+
+  .lesson-content h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    color: var(--white);
+    margin-bottom: 10px;
+  }
+
+  .lesson-content p {
+    font-size: 13px;
+    color: var(--gray-500);
+    line-height: 1.7;
+  }
+
+  /* ── TIMELINE ── */
+  .timeline-section { background: var(--navy); }
+
+  .timeline {
+    position: relative;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 20px;
+    top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(180deg, var(--gold), transparent);
+  }
+
+  .timeline-item {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 48px;
+    padding-left: 60px;
+    position: relative;
+  }
+
+  .timeline-dot {
+    position: absolute;
+    left: 12px;
+    top: 4px;
+    width: 16px; height: 16px;
+    background: var(--gold);
+    border-radius: 50%;
+    border: 3px solid var(--navy);
+    box-shadow: 0 0 0 1px var(--gold);
+  }
+
+  .timeline-content h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  .timeline-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+
+  .timeline-content p {
+    font-size: 13px;
+    color: var(--gray-500);
+    line-height: 1.7;
+  }
+
+  /* ── FOOTER / CTA ── */
+  .cta-section {
+    background: linear-gradient(135deg, #0D1B3E 0%, #1A3A6B 100%);
+    text-align: center;
+    padding: 100px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .cta-section .section-title { margin-bottom: 16px; }
+
+  .cta-desc {
+    font-size: 16px;
+    color: var(--gray-500);
+    max-width: 500px;
+    margin: 0 auto 48px;
+    line-height: 1.7;
+    position: relative;
+    z-index: 2;
+  }
+
+  .cta-buttons {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  .btn-primary {
+    padding: 16px 40px;
+    background: var(--gold);
+    color: var(--navy);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border: none;
+    border-radius: 100px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+
+  .btn-primary:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(201,168,76,0.3);
+  }
+
+  .btn-secondary {
+    padding: 16px 40px;
+    background: transparent;
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border: 1px solid rgba(201,168,76,0.4);
+    border-radius: 100px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+
+  .btn-secondary:hover {
+    background: rgba(201,168,76,0.1);
+    border-color: var(--gold);
+  }
+
+  .contact-info {
+    margin-top: 48px;
+    display: flex;
+    gap: 40px;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  .contact-item {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: var(--gray-500);
+  }
+
+  .contact-item a {
+    color: var(--gray-300);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .contact-item a:hover { color: var(--gold); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .phases-grid { grid-template-columns: repeat(2, 1fr); }
+    .outcomes-grid { grid-template-columns: repeat(2, 1fr); }
+    .skills-layout { grid-template-columns: 1fr; }
+    nav { padding: 20px 40px; }
+    section { padding: 80px 40px; }
+  }
+
+  @media (max-width: 768px) {
+    .hero-left { padding: 80px 40px; }
+    .phases-grid { grid-template-columns: 1fr; }
+    .outcomes-grid { grid-template-columns: 1fr; }
+    .lessons-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 24px; }
+    .nav-links { display: none; }
+  }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+  .reveal-delay-5 { transition-delay: 0.5s; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Adijat A. Lateef · PMP</div>
+  <ul class="nav-links">
+    <li><a href="#phases">PMBOK Phases</a></li>
+    <li><a href="#outcomes">Outcomes</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#lessons">Lessons</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" style="padding: 0;">
+  <div class="hero-left">
+    <div class="hero-tag">Project Portfolio · Case Study</div>
+    <h1 class="hero-name">Northern Retail<br>Financial <span>Inclusion</span><br>Project</h1>
+    <p class="hero-title">End-to-End Project Leadership · Zenith Bank PLC</p>
+    <div class="hero-divider"></div>
+    <p class="hero-desc">A CBN-mandated financial inclusion initiative to onboard unbanked populations across rural Northern Nigeria into the formal banking ecosystem — led end-to-end across all five PMBOK process groups.</p>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-number">13K+</div>
+        <div class="stat-label">Customers Onboarded</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">47</div>
+        <div class="stat-label">Agents Deployed</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">35</div>
+        <div class="stat-label">Team Members</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="project-card-hero">
+      <div class="card-label">Project Overview</div>
+      <div class="card-title">CBN Financial Inclusion Policy Alignment</div>
+      <p class="card-meta">Expanding retail banking penetration across underserved rural communities in Northern Nigeria through mobile banking technology, agent banking infrastructure, and community-first service design.</p>
+      <div class="metric-row">
+        <div class="metric-box">
+          <div class="metric-num">$5M+</div>
+          <div class="metric-label">Program Value</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-num">99%</div>
+          <div class="metric-label">Migration Success</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-num">5</div>
+          <div class="metric-label">PMBOK Phases</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-num">100%</div>
+          <div class="metric-label">On-Time Delivery</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PMBOK PHASES -->
+<section id="phases" class="phases-section">
+  <div class="section-tag">Project Methodology</div>
+  <h2 class="section-title reveal">PMBOK Process Groups</h2>
+  <p class="section-sub reveal">Full lifecycle delivery across all five PMBOK process groups, applied to a complex, multi-stakeholder financial inclusion program in a challenging operational environment.</p>
+
+  <div class="phases-grid reveal">
+    <div class="phase-card">
+      <div class="phase-number">01 · Initiating</div>
+      <div class="phase-icon">🎯</div>
+      <div class="phase-name">Project Charter & Stakeholder Alignment</div>
+      <ul class="phase-points">
+        <li>Defined project charter with executive stakeholders</li>
+        <li>Established success criteria and business case for CBN compliance</li>
+        <li>Identified 13,000+ target customers as key beneficiaries</li>
+        <li>Mapped high-level risks: literacy barriers, infrastructure gaps, agent adoption</li>
+        <li>Secured alignment across IT, vendors, agency bankers, and senior leadership</li>
+      </ul>
+    </div>
+    <div class="phase-card">
+      <div class="phase-number">02 · Planning</div>
+      <div class="phase-icon">📐</div>
+      <div class="phase-name">Comprehensive Project Management Plan</div>
+      <ul class="phase-points">
+        <li>Developed full PM plan: scope, schedule, cost, quality, risk, comms, procurement</li>
+        <li>Led requirements gathering for low-literacy mobile banking UX</li>
+        <li>Built detailed schedules and resource plans for 35-member team</li>
+        <li>Designed comms cadence: daily standups, weekly reports, monthly dashboards</li>
+        <li>Established stakeholder engagement and vendor procurement strategy</li>
+      </ul>
+    </div>
+    <div class="phase-card">
+      <div class="phase-number">03 · Executing</div>
+      <div class="phase-icon">⚙️</div>
+      <div class="phase-name">Cross-Functional Delivery & Deployment</div>
+      <ul class="phase-points">
+        <li>Coordinated IT delivery of mobile banking application</li>
+        <li>Managed vendors and subcontractors for agent banking infrastructure</li>
+        <li>Led multiple UAT cycles for usability and compliance validation</li>
+        <li>Onboarded and trained 47 agency banking agents across regions</li>
+        <li>Supervised account opening and ATM card issuance operations</li>
+      </ul>
+    </div>
+    <div class="phase-card">
+      <div class="phase-number">04 · Monitoring</div>
+      <div class="phase-icon">📊</div>
+      <div class="phase-name">Performance Tracking & Risk Control</div>
+      <ul class="phase-points">
+        <li>Tracked KPIs against schedule, cost, and quality baselines</li>
+        <li>Managed RAID log and implemented corrective actions proactively</li>
+        <li>Produced executive reports and performance dashboards</li>
+        <li>Monitored vendor SLA compliance and regulatory deliverables</li>
+        <li>Communicated change impacts to all stakeholder levels</li>
+      </ul>
+    </div>
+    <div class="phase-card">
+      <div class="phase-number">05 · Closing</div>
+      <div class="phase-icon">✅</div>
+      <div class="phase-name">Formal Close-Out & Knowledge Transfer</div>
+      <ul class="phase-points">
+        <li>Led formal project close-out and deliverable sign-off</li>
+        <li>Finalized all documentation and vendor closure processes</li>
+        <li>Captured and distributed lessons learned across the organization</li>
+        <li>Confirmed 13,000+ customers successfully onboarded</li>
+        <li>Validated full compliance with CBN financial inclusion objectives</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- OUTCOMES -->
+<section id="outcomes" class="outcomes-section">
+  <div class="section-tag">Measurable Results</div>
+  <h2 class="section-title reveal">Project Outcomes</h2>
+  <p class="section-sub reveal">Quantifiable business impact delivered across customer growth, revenue generation, operational efficiency, and regulatory compliance.</p>
+
+  <div class="outcomes-grid">
+    <div class="outcome-card reveal reveal-delay-1">
+      <div class="outcome-num">13,000+</div>
+      <div class="outcome-title">New Customers Onboarded</div>
+      <div class="outcome-desc">Successfully onboarded over 13,000 previously unbanked individuals across rural Northern Nigeria into the formal banking system — the primary success metric for CBN compliance.</div>
+    </div>
+    <div class="outcome-card reveal reveal-delay-2">
+      <div class="outcome-num">47</div>
+      <div class="outcome-title">Agency Banking Agents Deployed</div>
+      <div class="outcome-desc">Recruited, trained, and operationalized 47 agency banking agents across multiple regions — creating a sustainable last-mile banking distribution network.</div>
+    </div>
+    <div class="outcome-card reveal reveal-delay-3">
+      <div class="outcome-num">↑ Rev</div>
+      <div class="outcome-title">Retail Banking Revenue Growth</div>
+      <div class="outcome-desc">Generated measurable revenue uplift through increased transaction fees and ATM usage driven by 13,000+ newly active customer accounts.</div>
+    </div>
+    <div class="outcome-card reveal reveal-delay-4">
+      <div class="outcome-num">↓ TAT</div>
+      <div class="outcome-title">Reduced Branch Turnaround Time</div>
+      <div class="outcome-desc">Streamlined customer onboarding and service delivery processes, reducing branch turnaround time and improving the overall customer experience across all touchpoints.</div>
+    </div>
+    <div class="outcome-card reveal reveal-delay-5">
+      <div class="outcome-num">100%</div>
+      <div class="outcome-title">CBN Compliance Achieved</div>
+      <div class="outcome-desc">Delivered full regulatory compliance with the Central Bank of Nigeria's financial inclusion policy objectives — strengthening the bank's standing with national regulators.</div>
+    </div>
+    <div class="outcome-card reveal reveal-delay-1">
+      <div class="outcome-num">Rural+</div>
+      <div class="outcome-title">Expanded Banking Access</div>
+      <div class="outcome-desc">Extended formal banking services to previously underserved rural communities — creating long-term social and economic impact beyond the project's immediate deliverables.</div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="skills-section">
+  <div class="section-tag">Technical Expertise</div>
+  <h2 class="section-title reveal">Skills Demonstrated</h2>
+  <p class="section-sub reveal">Project management competencies and tools applied across this program.</p>
+
+  <div class="skills-layout">
+    <div class="skills-left reveal">
+      <h3>PM Competency Areas</h3>
+      <div class="skill-bar-item">
+        <div class="skill-bar-header">
+          <span class="skill-name">Stakeholder Management</span>
+          <span class="skill-pct">95%</span>
+        </div>
+        <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:95%"></div></div>
+      </div>
+      <div class="skill-bar-item">
+        <div class="skill-bar-header">
+          <span class="skill-name">Risk & Issue Management</span>
+          <span class="skill-pct">92%</span>
+        </div>
+        <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:92%"></div></div>
+      </div>
+      <div class="skill-bar-item">
+        <div class="skill-bar-header">
+          <span class="skill-name">Schedule & Cost Control</span>
+          <span class="skill-pct">90%</span>
+        </div>
+        <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:90%"></div></div>
+      </div>
+      <div class="skill-bar-item">
+        <div class="skill-bar-header">
+          <span class="skill-name">Vendor & Procurement Management</span>
+          <span class="skill-pct">88%</span>
+        </div>
+        <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:88%"></div></div>
+      </div>
+      <div class="skill-bar-item">
+        <div class="skill-bar-header">
+          <span class="skill-name">Change Management & Adoption</span>
+          <span class="skill-pct">90%</span>
+        </div>
+        <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:90%"></div></div>
+      </div>
+      <div class="skill-bar-item">
+        <div class="skill-bar-header">
+          <span class="skill-name">Regulatory & Compliance Delivery</span>
+          <span class="skill-pct">95%</span>
+        </div>
+        <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:95%"></div></div>
+      </div>
+    </div>
+
+    <div class="skills-right reveal reveal-delay-2">
+      <h3 style="font-family:'Playfair Display',serif;font-size:28px;color:var(--white);margin-bottom:32px;">Tools & Methodologies</h3>
+      <div class="tools-grid">
+        <span class="tool-tag">PMBOK Framework</span>
+        <span class="tool-tag">MS Project</span>
+        <span class="tool-tag">JIRA</span>
+        <span class="tool-tag">Agile / Waterfall</span>
+        <span class="tool-tag">RAID Log</span>
+        <span class="tool-tag">UAT Management</span>
+        <span class="tool-tag">Power BI</span>
+        <span class="tool-tag">Stakeholder Register</span>
+        <span class="tool-tag">WBS Development</span>
+        <span class="tool-tag">EVM Tracking</span>
+        <span class="tool-tag">KPI Dashboards</span>
+        <span class="tool-tag">Change Control</span>
+        <span class="tool-tag">Vendor SLA Management</span>
+        <span class="tool-tag">SharePoint</span>
+        <span class="tool-tag">Risk Matrix</span>
+        <span class="tool-tag">Comms Planning</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LESSONS LEARNED -->
+<section id="lessons" class="lessons-section">
+  <div class="section-tag">Project Intelligence</div>
+  <h2 class="section-title reveal">Lessons Learned</h2>
+  <p class="section-sub reveal">Key insights captured at project close-out to strengthen future program delivery.</p>
+
+  <div class="lessons-grid">
+    <div class="lesson-card reveal reveal-delay-1">
+      <div class="lesson-icon">🧠</div>
+      <div class="lesson-content">
+        <h4>Design for the actual user, not the assumed user</h4>
+        <p>Mobile banking UX designed for low-literacy users required iterative usability testing with real end-users — not just technical QA. Early user feedback loops significantly reduced post-launch adoption friction.</p>
+      </div>
+    </div>
+    <div class="lesson-card reveal reveal-delay-2">
+      <div class="lesson-icon">🤝</div>
+      <div class="lesson-content">
+        <h4>Agent trust is the last-mile success factor</h4>
+        <p>Agent adoption was the single biggest delivery risk. Structured training, ongoing performance support, and incentive alignment were critical to converting agent enrollment into active customer onboarding.</p>
+      </div>
+    </div>
+    <div class="lesson-card reveal reveal-delay-3">
+      <div class="lesson-icon">⚠️</div>
+      <div class="lesson-content">
+        <h4>Infrastructure risks require contingency planning from Day 1</h4>
+        <p>Connectivity limitations in rural areas were identified early but underestimated in impact. Future programs require infrastructure risk to be elevated to program-level with dedicated mitigation resources from initiation.</p>
+      </div>
+    </div>
+    <div class="lesson-card reveal reveal-delay-4">
+      <div class="lesson-icon">📡</div>
+      <div class="lesson-content">
+        <h4>Stakeholder communication frequency drives delivery confidence</h4>
+        <p>Daily standups and weekly executive dashboards were instrumental in maintaining stakeholder confidence and enabling fast decisions. Over-communication in complex programs is rarely a problem — under-communication always is.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="contact" class="cta-section">
+  <div class="section-tag" style="position:relative;z-index:2;">Let's Connect</div>
+  <h2 class="section-title" style="position:relative;z-index:2;">Available for Senior<br>PM Opportunities</h2>
+  <p class="cta-desc">PMP-certified Senior Project Manager with 8+ years of experience delivering complex transformation and migration programs across Canada and internationally.</p>
+  <div class="cta-buttons">
+    <a href="mailto:adegbitedolapo@gmail.com" class="btn-primary">Get In Touch</a>
+    <a href="https://www.linkedin.com/in/adijatadedolapo-lateef" target="_blank" class="btn-secondary">View LinkedIn</a>
+  </div>
+  <div class="contact-info">
+    <div class="contact-item">📍 Brandon, MB, Canada</div>
+    <div class="contact-item">📧 <a href="mailto:adegbitedolapo@gmail.com">adegbitedolapo@gmail.com</a></div>
+    <div class="contact-item">📞 <a href="tel:+14315421196">+1 (431) 542-1196</a></div>
+    <div class="contact-item">🔗 <a href="https://www.linkedin.com/in/adijatadedolapo-lateef" target="_blank">LinkedIn Profile</a></div>
+  </div>
+</section>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Counter animation
+  const counters = document.querySelectorAll('.stat-number');
+  counters.forEach(counter => {
+    const text = counter.textContent;
+    const num = parseInt(text.replace(/\D/g, ''));
+    if (!isNaN(num) && num > 0) {
+      let count = 0;
+      const increment = num / 60;
+      const timer = setInterval(() => {
+        count += increment;
+        if (count >= num) {
+          counter.textContent = text;
+          clearInterval(timer);
+        } else {
+          const suffix = text.includes('+') ? '+' : text.includes('K') ? 'K+' : '';
+          counter.textContent = Math.floor(count) + suffix;
+        }
+      }, 25);
+    }
+  });
+</script>
+</body>
+</html>
